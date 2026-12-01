@@ -27,3 +27,7 @@ Thumbs.db
 
 # Staging CAD binaries
 cad_staging/*.stl
+
+# Agent & backup shields
+*.bak
+*.log
