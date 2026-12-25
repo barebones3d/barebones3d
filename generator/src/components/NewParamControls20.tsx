@@ -21,6 +21,10 @@ import {
   PiezoMountParams,
   DrillGuideBlockParams,
   ChamferToolHolderParams,
+  ApplianceControlKnobParams,
+  WindowTiltLatchParams,
+  DustPortAdapterParams,
+  RackTrackStopClipParams,
   ScrewSizeType,
 } from '../generators/types';
 import { NumericField } from './NewParamControls';
@@ -49,6 +53,10 @@ export interface NewParamControls20Props {
   piezoParams: PiezoMountParams;
   drillGuideParams: DrillGuideBlockParams;
   chamferParams: ChamferToolHolderParams;
+  applianceKnobParams: ApplianceControlKnobParams;
+  windowLatchParams: WindowTiltLatchParams;
+  dustPortParams: DustPortAdapterParams;
+  rackClipParams: RackTrackStopClipParams;
 
   // 20 New Update Handlers
   onUpdateCycloidalParams: (updates: Partial<CycloidalGearParams>) => void;
@@ -71,6 +79,10 @@ export interface NewParamControls20Props {
   onUpdatePiezoParams: (updates: Partial<PiezoMountParams>) => void;
   onUpdateDrillGuideParams: (updates: Partial<DrillGuideBlockParams>) => void;
   onUpdateChamferParams: (updates: Partial<ChamferToolHolderParams>) => void;
+  onUpdateApplianceKnobParams: (updates: Partial<ApplianceControlKnobParams>) => void;
+  onUpdateWindowLatchParams: (updates: Partial<WindowTiltLatchParams>) => void;
+  onUpdateDustPortParams: (updates: Partial<DustPortAdapterParams>) => void;
+  onUpdateRackClipParams: (updates: Partial<RackTrackStopClipParams>) => void;
 }
 
 export const NewParamControls20: React.FC<NewParamControls20Props> = ({
@@ -95,6 +107,10 @@ export const NewParamControls20: React.FC<NewParamControls20Props> = ({
   piezoParams,
   drillGuideParams,
   chamferParams,
+  applianceKnobParams,
+  windowLatchParams,
+  dustPortParams,
+  rackClipParams,
   onUpdateCycloidalParams,
   onUpdateGenevaParams,
   onUpdatePlanetaryParams,
@@ -115,6 +131,10 @@ export const NewParamControls20: React.FC<NewParamControls20Props> = ({
   onUpdatePiezoParams,
   onUpdateDrillGuideParams,
   onUpdateChamferParams,
+  onUpdateApplianceKnobParams,
+  onUpdateWindowLatchParams,
+  onUpdateDustPortParams,
+  onUpdateRackClipParams,
 }) => {
   // 1. Cycloidal Gear
   if (activeModel === 'cycloidal_gear') {
@@ -1762,6 +1782,76 @@ export const NewParamControls20: React.FC<NewParamControls20Props> = ({
             unit="mm"
             onChange={(val) => onUpdateChamferParams({ printer_compensation: val })}
           />
+        </div>
+      </div>
+    );
+  }
+
+  // 21. Appliance Control Knob (GE WB03X24818 / Whirlpool WPW10339442)
+  if (activeModel === 'appliance_control_knob') {
+    return (
+      <div className="space-y-4">
+        <div className="bg-[#10192d] p-3 rounded-lg border border-slate-800 space-y-3 font-mono">
+          <div className="text-xs font-bold text-sky-400 uppercase tracking-wider mb-2">OEM Appliance D-Shaft Knob</div>
+          <NumericField label="Knob Diameter" value={applianceKnobParams.knobDiameter} min={36} max={64} step={1} unit="mm" onChange={(val) => onUpdateApplianceKnobParams({ knobDiameter: val })} />
+          <NumericField label="Knob Height" value={applianceKnobParams.knobHeight} min={18} max={45} step={1} unit="mm" onChange={(val) => onUpdateApplianceKnobParams({ knobHeight: val })} />
+          <NumericField label="Stem Extension" value={applianceKnobParams.stemExtension} min={4} max={24} step={0.5} unit="mm" onChange={(val) => onUpdateApplianceKnobParams({ stemExtension: val })} />
+          <NumericField label="Shaft Diameter" value={applianceKnobParams.shaftDiameter} min={4.5} max={8.0} step={0.1} unit="mm" onChange={(val) => onUpdateApplianceKnobParams({ shaftDiameter: val })} />
+          <NumericField label="D-Flat Depth" value={applianceKnobParams.dFlatDepth} min={0.6} max={2.4} step={0.1} unit="mm" onChange={(val) => onUpdateApplianceKnobParams({ dFlatDepth: val })} />
+          <NumericField label="Bore Depth" value={applianceKnobParams.boreDepth} min={8} max={26} step={0.5} unit="mm" onChange={(val) => onUpdateApplianceKnobParams({ boreDepth: val })} />
+          <NumericField label="Collar Wall" value={applianceKnobParams.collarWallThickness} min={2.0} max={5.0} step={0.25} unit="mm" onChange={(val) => onUpdateApplianceKnobParams({ collarWallThickness: val })} />
+          <NumericField label="Printer Tolerance" value={applianceKnobParams.printer_compensation} min={-0.1} max={0.4} step={0.05} unit="mm" onChange={(val) => onUpdateApplianceKnobParams({ printer_compensation: val })} />
+        </div>
+      </div>
+    );
+  }
+
+  // 22. Double-Hung Window Tilt Latch (Prime-Line F 2627)
+  if (activeModel === 'window_tilt_latch') {
+    return (
+      <div className="space-y-4">
+        <div className="bg-[#10192d] p-3 rounded-lg border border-slate-800 space-y-3 font-mono">
+          <div className="text-xs font-bold text-sky-400 uppercase tracking-wider mb-2">OEM Window Tilt Latch</div>
+          <NumericField label="Body Length" value={windowLatchParams.bodyLength} min={50} max={90} step={0.5} unit="mm" onChange={(val) => onUpdateWindowLatchParams({ bodyLength: val })} />
+          <NumericField label="Body Width" value={windowLatchParams.bodyWidth} min={16} max={36} step={0.5} unit="mm" onChange={(val) => onUpdateWindowLatchParams({ bodyWidth: val })} />
+          <NumericField label="Body Height" value={windowLatchParams.bodyHeight} min={7} max={16} step={0.5} unit="mm" onChange={(val) => onUpdateWindowLatchParams({ bodyHeight: val })} />
+          <NumericField label="Nose Projection" value={windowLatchParams.noseProjection} min={4} max={12} step={0.5} unit="mm" onChange={(val) => onUpdateWindowLatchParams({ noseProjection: val })} />
+          <NumericField label="Hole Spacing" value={windowLatchParams.holeCenterSpacing} min={32} max={70} step={0.5} unit="mm" onChange={(val) => onUpdateWindowLatchParams({ holeCenterSpacing: val })} />
+          <NumericField label="Printer Tolerance" value={windowLatchParams.printer_compensation} min={-0.1} max={0.4} step={0.05} unit="mm" onChange={(val) => onUpdateWindowLatchParams({ printer_compensation: val })} />
+        </div>
+      </div>
+    );
+  }
+
+  // 23. Stepped Shop-Vac Dust Port Adapter (Bosch VAC002)
+  if (activeModel === 'dust_port_adapter') {
+    return (
+      <div className="space-y-4">
+        <div className="bg-[#10192d] p-3 rounded-lg border border-slate-800 space-y-3 font-mono">
+          <div className="text-xs font-bold text-sky-400 uppercase tracking-wider mb-2">Stepped Dust Port Adapter</div>
+          <NumericField label="Port 1 Inner Dia" value={dustPortParams.port1InnerDia} min={20} max={68} step={0.5} unit="mm" onChange={(val) => onUpdateDustPortParams({ port1InnerDia: val })} />
+          <NumericField label="Port 1 Outer Dia" value={dustPortParams.port1OuterDia} min={24} max={74} step={0.5} unit="mm" onChange={(val) => onUpdateDustPortParams({ port1OuterDia: val })} />
+          <NumericField label="Port 2 Inner Dia" value={dustPortParams.port2InnerDia} min={20} max={68} step={0.25} unit="mm" onChange={(val) => onUpdateDustPortParams({ port2InnerDia: val })} />
+          <NumericField label="Port 2 Outer Dia" value={dustPortParams.port2OuterDia} min={24} max={74} step={0.5} unit="mm" onChange={(val) => onUpdateDustPortParams({ port2OuterDia: val })} />
+          <NumericField label="Transition Length" value={dustPortParams.transitionLength} min={10} max={35} step={1} unit="mm" onChange={(val) => onUpdateDustPortParams({ transitionLength: val })} />
+          <NumericField label="Printer Tolerance" value={dustPortParams.printer_compensation} min={-0.1} max={0.4} step={0.05} unit="mm" onChange={(val) => onUpdateDustPortParams({ printer_compensation: val })} />
+        </div>
+      </div>
+    );
+  }
+
+  // 24. Dishwasher Rack Track Stop Clip (Whirlpool WPW10508950)
+  if (activeModel === 'rack_track_stop_clip') {
+    return (
+      <div className="space-y-4">
+        <div className="bg-[#10192d] p-3 rounded-lg border border-slate-800 space-y-3 font-mono">
+          <div className="text-xs font-bold text-sky-400 uppercase tracking-wider mb-2">OEM Dishwasher Rack Stop Clip</div>
+          <NumericField label="Clip Length" value={rackClipParams.clipLength} min={38} max={75} step={0.5} unit="mm" onChange={(val) => onUpdateRackClipParams({ clipLength: val })} />
+          <NumericField label="Clip Width" value={rackClipParams.clipWidth} min={10} max={24} step={0.5} unit="mm" onChange={(val) => onUpdateRackClipParams({ clipWidth: val })} />
+          <NumericField label="Clip Height" value={rackClipParams.clipHeight} min={11} max={24} step={0.5} unit="mm" onChange={(val) => onUpdateRackClipParams({ clipHeight: val })} />
+          <NumericField label="Rail Slot Width" value={rackClipParams.railSlotWidth} min={4.0} max={12.0} step={0.2} unit="mm" onChange={(val) => onUpdateRackClipParams({ railSlotWidth: val })} />
+          <NumericField label="Rail Slot Depth" value={rackClipParams.railSlotDepth} min={6.0} max={16.0} step={0.5} unit="mm" onChange={(val) => onUpdateRackClipParams({ railSlotDepth: val })} />
+          <NumericField label="Printer Tolerance" value={rackClipParams.printer_compensation} min={-0.1} max={0.4} step={0.05} unit="mm" onChange={(val) => onUpdateRackClipParams({ printer_compensation: val })} />
         </div>
       </div>
     );

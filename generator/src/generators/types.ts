@@ -56,14 +56,20 @@ export type PrimitiveType =
   | 'slip_ring_capsule'
   | 'piezo_mount'
   | 'drill_guide_block'
-  | 'chamfer_tool_holder';
+  | 'chamfer_tool_holder'
+  // 4 OEM Replacement Parametric Generators (Parts 54-57)
+  | 'appliance_control_knob'
+  | 'window_tilt_latch'
+  | 'dust_port_adapter'
+  | 'rack_track_stop_clip';
 
 export type PrimitiveCategory =
   | 'Motion & Power'
   | 'Structural & Mounts'
   | 'Fluid & Hardware'
   | 'Electronics & Sensors'
-  | 'Tools & Shop';
+  | 'Tools & Shop'
+  | 'OEM Replacements';
 
 export interface PrimitiveMeta {
   id: PrimitiveType;
@@ -464,6 +470,36 @@ export const PRIMITIVE_CATALOG: PrimitiveMeta[] = [
     category: 'Tools & Shop',
     shortDesc: 'Fluted ergonomic palm-grip handle with collet chuck for 3.2mm swivel blades',
     isMathLofted: true,
+  },
+
+  // OEM Replacements
+  {
+    id: 'appliance_control_knob',
+    name: 'Appliance D-Shaft Knob (WB03X24818)',
+    category: 'OEM Replacements',
+    shortDesc: 'Reinforced stove/range & dryer D-shaft control knob with thick split-proof collar',
+    isMathLofted: false,
+  },
+  {
+    id: 'window_tilt_latch',
+    name: 'Window Tilt Latch (F 2627)',
+    category: 'OEM Replacements',
+    shortDesc: 'Double-hung window sash tilt latch with beveled locking nose and screw countersinks',
+    isMathLofted: false,
+  },
+  {
+    id: 'dust_port_adapter',
+    name: 'Dust Port Adapter (VAC002)',
+    category: 'OEM Replacements',
+    shortDesc: 'Stepped friction-taper dust extractor adapter (35mm metric to 1-1/4" & 1-1/2" vac)',
+    isMathLofted: true,
+  },
+  {
+    id: 'rack_track_stop_clip',
+    name: 'Dishrack Track Stop Clip (WPW10508950)',
+    category: 'OEM Replacements',
+    shortDesc: 'Whirlpool/KitchenAid upper dishwasher rack rail stop clip with snap detents',
+    isMathLofted: false,
   },
 ];
 
@@ -1200,3 +1236,60 @@ export const BEARING_PRESET_DATA: Record<Exclude<BearingPresetType, 'custom'>, {
   '625': { od: 16, id: 5, width: 5, name: '625 (16mm OD × 5mm ID × 5mm W) - V-Slot Roller' },
   '688': { od: 16, id: 8, width: 5, name: '688 (16mm OD × 8mm ID × 5mm W) - Slim Spindle / Stepper' },
 };
+
+// --- 54. Appliance D-Shaft Control Knob (GE WB03X24818 / Whirlpool WPW10339442) ---
+export interface ApplianceControlKnobParams {
+  knobDiameter: number;         // 36 to 64 mm (default 54mm = WB03X24818)
+  knobHeight: number;           // 18 to 45 mm (default 28mm)
+  stemExtension: number;        // 4 to 24 mm (default 12mm)
+  shaftDiameter: number;        // 4.5 to 8.0 mm (default 6.0mm)
+  dFlatDepth: number;           // 0.6 to 2.4 mm (default 1.4mm)
+  boreDepth: number;            // 8 to 26 mm (default 15mm)
+  collarWallThickness: number;  // 2.0 to 5.0 mm (default 3.5mm)
+  pointerBarHeight: number;     // 4 to 14 mm (default 9mm)
+  pointerBarWidth: number;      // 6 to 14 mm (default 9.5mm)
+  skirtFlare: number;           // 0 to 6 mm (default 2.0mm)
+  printer_compensation: number;
+}
+
+// --- 55. Double-Hung Window Tilt Latch (Prime-Line F 2627) ---
+export interface WindowTiltLatchParams {
+  bodyLength: number;           // 50 to 90 mm (default 74.6mm = 2-15/16")
+  bodyWidth: number;            // 16 to 36 mm (default 28.6mm = 1-1/8")
+  bodyHeight: number;           // 7 to 16 mm (default 10.5mm)
+  noseProjection: number;       // 4 to 12 mm (default 7.0mm)
+  noseWidth: number;            // 10 to 22 mm (default 15.0mm)
+  holeCenterSpacing: number;    // 32 to 70 mm (default 55.6mm = 2-3/16")
+  screwSize: ScrewSizeType;     // default M4
+  hasCountersink: boolean;
+  thumbTabHeight: number;       // 2 to 8 mm (default 4.5mm)
+  cornerRadius: number;         // 1.0 to 4.0 mm (default 2.5mm)
+  printer_compensation: number;
+}
+
+// --- 56. Shop-Vac & Power Tool Dust Port Adapter (Bosch VAC002 / Universal) ---
+export interface DustPortAdapterParams {
+  port1InnerDia: number;        // 20 to 68 mm (default 30.0mm)
+  port1OuterDia: number;        // 24 to 74 mm (default 35.0mm)
+  port2InnerDia: number;        // 20 to 68 mm (default 31.75mm)
+  port2OuterDia: number;        // 24 to 74 mm (default 38.1mm)
+  port1Length: number;          // 20 to 60 mm (default 40.0mm)
+  port2Length: number;          // 20 to 60 mm (default 42.0mm)
+  transitionLength: number;     // 10 to 35 mm (default 20.0mm)
+  taperAngleDeg: number;        // 0.0 to 3.0 deg (default 1.2)
+  flangeOuterExtra: number;     // 2.0 to 8.0 mm (default 4.5mm)
+  printer_compensation: number;
+}
+
+// --- 57. Dishwasher Upper Rack Track Stop Clip (Whirlpool WPW10508950) ---
+export interface RackTrackStopClipParams {
+  clipLength: number;           // 38 to 75 mm (default 56.5mm)
+  clipWidth: number;            // 10 to 24 mm (default 14.5mm)
+  clipHeight: number;           // 11 to 24 mm (default 15.5mm)
+  railSlotWidth: number;        // 4.0 to 12.0 mm (default 6.2mm)
+  railSlotDepth: number;        // 6.0 to 16.0 mm (default 10.5mm)
+  stopEndThickness: number;     // 4.0 to 14.0 mm (default 8.0mm)
+  detentBumpSize: number;       // 0.5 to 2.2 mm (default 1.1mm)
+  cornerRadius: number;         // 1.0 to 4.0 mm (default 2.0mm)
+  printer_compensation: number;
+}

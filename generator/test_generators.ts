@@ -54,6 +54,10 @@ import {
   generatePiezoMount,
   generateDrillGuideBlock,
   generateChamferToolHolder,
+  generateApplianceControlKnob,
+  generateWindowTiltLatch,
+  generateDustPortAdapter,
+  generateRackTrackStopClip,
 } from './src/generators';
 
 console.log('===============================================================');
@@ -922,7 +926,68 @@ validateMesh('Fluted Deburring Handle 3.2mm', generateChamferToolHolder({
   printer_compensation: 0.15,
 }));
 
+// 54. OEM Appliance D-Shaft Control Knob
+console.log('\n[54] Testing Appliance Control Knob (CSG):');
+validateMesh('OEM Stove D-Shaft Knob 54mm', generateApplianceControlKnob({
+  knobDiameter: 54,
+  knobHeight: 28,
+  stemExtension: 12,
+  shaftDiameter: 6.0,
+  dFlatDepth: 1.4,
+  boreDepth: 15,
+  collarWallThickness: 3.5,
+  pointerBarHeight: 9,
+  pointerBarWidth: 9.5,
+  skirtFlare: 2.0,
+  printer_compensation: 0.15,
+}));
+
+// 55. OEM Double-Hung Window Tilt Latch
+console.log('\n[55] Testing Window Tilt Latch (CSG):');
+validateMesh('Prime-Line F 2627 Tilt Latch', generateWindowTiltLatch({
+  bodyLength: 74.6,
+  bodyWidth: 28.6,
+  bodyHeight: 10.5,
+  noseProjection: 7.0,
+  noseWidth: 15.0,
+  holeCenterSpacing: 55.6,
+  screwSize: 'M4',
+  hasCountersink: true,
+  thumbTabHeight: 4.5,
+  cornerRadius: 2.5,
+  printer_compensation: 0.15,
+}));
+
+// 56. Stepped Shop-Vac Dust Port Adapter
+console.log('\n[56] Testing Stepped Dust Port Adapter (Lofting):');
+validateMesh('Bosch VAC002 35mm Dust Adapter', generateDustPortAdapter({
+  port1InnerDia: 30.0,
+  port1OuterDia: 35.0,
+  port2InnerDia: 31.75,
+  port2OuterDia: 38.1,
+  port1Length: 40.0,
+  port2Length: 42.0,
+  transitionLength: 20.0,
+  taperAngleDeg: 1.2,
+  flangeOuterExtra: 4.5,
+  printer_compensation: 0.15,
+}));
+
+// 57. OEM Dishwasher Rack Track Stop Clip
+console.log('\n[57] Testing Dishwasher Rack Stop Clip (CSG):');
+validateMesh('Whirlpool WPW10508950 Rack Clip', generateRackTrackStopClip({
+  clipLength: 56.5,
+  clipWidth: 14.5,
+  clipHeight: 15.5,
+  railSlotWidth: 6.2,
+  railSlotDepth: 10.5,
+  stopEndThickness: 8.0,
+  detentBumpSize: 1.1,
+  cornerRadius: 2.0,
+  printer_compensation: 0.15,
+}));
+
 console.log('\n===============================================================');
-console.log('✅ ALL 53 GENERATORS PASSED 100% VALIDATION & STL EXPORT TESTS!');
+console.log('✅ ALL 57 GENERATORS PASSED 100% VALIDATION & STL EXPORT TESTS!');
 console.log('===============================================================\n');
 

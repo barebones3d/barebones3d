@@ -70,8 +70,8 @@ async function runTests() {
   // -------------------------------------------------------------
   console.log('\n--- Test Suite 2: Verification Tier Gating & Manifest Binding ---');
 
-  // Verify all 53 generators have manifest registrations
-  assert.strictEqual(Object.keys(GENERATOR_MANIFESTS).length, 53, 'Expected 53 registered generator manifests');
+  // Verify all 57 generators have manifest registrations
+  assert.strictEqual(Object.keys(GENERATOR_MANIFESTS).length, 57, 'Expected 57 registered generator manifests');
 
   // Test 2.1: Production Certified Part (e.g. GT2 Pulley, Herringbone Gear)
   const gt2Manifest = getGeneratorManifest('gt2_pulley');

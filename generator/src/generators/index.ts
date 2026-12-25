@@ -57,3 +57,9 @@ export * from './slipRingCapsule';
 export * from './piezoMount';
 export * from './drillGuideBlock';
 export * from './chamferToolHolder';
+
+// 4 OEM Replacement Parametric Generators (Parts 54-57)
+export * from './applianceControlKnob';
+export * from './windowTiltLatch';
+export * from './dustPortAdapter';
+export * from './rackTrackStopClip';

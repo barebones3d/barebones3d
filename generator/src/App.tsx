@@ -54,6 +54,10 @@ import {
   PiezoMountParams,
   DrillGuideBlockParams,
   ChamferToolHolderParams,
+  ApplianceControlKnobParams,
+  WindowTiltLatchParams,
+  DustPortAdapterParams,
+  RackTrackStopClipParams,
   GeneratedMeshResult,
   BearingPresetType,
   BEARING_PRESET_DATA,
@@ -113,6 +117,10 @@ import {
   generatePiezoMount,
   generateDrillGuideBlock,
   generateChamferToolHolder,
+  generateApplianceControlKnob,
+  generateWindowTiltLatch,
+  generateDustPortAdapter,
+  generateRackTrackStopClip,
 } from './generators';
 import { exportSTL } from './utils/stlExport';
 import { validateMeshManifold } from './utils/manifoldValidation';
@@ -797,6 +805,60 @@ export const App: React.FC = () => {
     printer_compensation: 0.15,
   });
 
+  // 4 OEM Replacement Parts (54-57)
+  const [applianceKnobParams, setApplianceKnobParams] = useState<ApplianceControlKnobParams>({
+    knobDiameter: 54,
+    knobHeight: 28,
+    stemExtension: 12,
+    shaftDiameter: 6.0,
+    dFlatDepth: 1.4,
+    boreDepth: 15,
+    collarWallThickness: 3.5,
+    pointerBarHeight: 9,
+    pointerBarWidth: 9.5,
+    skirtFlare: 2.0,
+    printer_compensation: 0.15,
+  });
+
+  const [windowLatchParams, setWindowLatchParams] = useState<WindowTiltLatchParams>({
+    bodyLength: 74.6,
+    bodyWidth: 28.6,
+    bodyHeight: 10.5,
+    noseProjection: 7.0,
+    noseWidth: 15.0,
+    holeCenterSpacing: 55.6,
+    screwSize: 'M4',
+    hasCountersink: true,
+    thumbTabHeight: 4.5,
+    cornerRadius: 2.5,
+    printer_compensation: 0.15,
+  });
+
+  const [dustPortParams, setDustPortParams] = useState<DustPortAdapterParams>({
+    port1InnerDia: 30.0,
+    port1OuterDia: 35.0,
+    port2InnerDia: 31.75,
+    port2OuterDia: 38.1,
+    port1Length: 40.0,
+    port2Length: 42.0,
+    transitionLength: 20.0,
+    taperAngleDeg: 1.2,
+    flangeOuterExtra: 4.5,
+    printer_compensation: 0.15,
+  });
+
+  const [rackClipParams, setRackClipParams] = useState<RackTrackStopClipParams>({
+    clipLength: 56.5,
+    clipWidth: 14.5,
+    clipHeight: 15.5,
+    railSlotWidth: 6.2,
+    railSlotDepth: 10.5,
+    stopEndThickness: 8.0,
+    detentBumpSize: 1.1,
+    cornerRadius: 2.0,
+    printer_compensation: 0.15,
+  });
+
   // State update handlers
   const handleUpdateGT2Params = useCallback((u: Partial<GT2PulleyParams>) => setGt2Params((p) => ({ ...p, ...u })), []);
   const handleUpdateGearParams = useCallback((u: Partial<HerringboneGearParams>) => setGearParams((p) => ({ ...p, ...u })), []);
@@ -855,6 +917,10 @@ export const App: React.FC = () => {
   const handleUpdatePiezoParams = useCallback((u: Partial<PiezoMountParams>) => setPiezoParams((p) => ({ ...p, ...u })), []);
   const handleUpdateDrillGuideParams = useCallback((u: Partial<DrillGuideBlockParams>) => setDrillGuideParams((p) => ({ ...p, ...u })), []);
   const handleUpdateChamferParams = useCallback((u: Partial<ChamferToolHolderParams>) => setChamferParams((p) => ({ ...p, ...u })), []);
+  const handleUpdateApplianceKnobParams = useCallback((u: Partial<ApplianceControlKnobParams>) => setApplianceKnobParams((p) => ({ ...p, ...u })), []);
+  const handleUpdateWindowLatchParams = useCallback((u: Partial<WindowTiltLatchParams>) => setWindowLatchParams((p) => ({ ...p, ...u })), []);
+  const handleUpdateDustPortParams = useCallback((u: Partial<DustPortAdapterParams>) => setDustPortParams((p) => ({ ...p, ...u })), []);
+  const handleUpdateRackClipParams = useCallback((u: Partial<RackTrackStopClipParams>) => setRackClipParams((p) => ({ ...p, ...u })), []);
 
   // Preset Handlers
   const handleApplyBearingPreset = useCallback((preset: BearingPresetType) => {
@@ -1333,6 +1399,10 @@ export const App: React.FC = () => {
       case 'piezo_mount': return piezoParams;
       case 'drill_guide_block': return drillGuideParams;
       case 'chamfer_tool_holder': return chamferParams;
+      case 'appliance_control_knob': return applianceKnobParams;
+      case 'window_tilt_latch': return windowLatchParams;
+      case 'dust_port_adapter': return dustPortParams;
+      case 'rack_track_stop_clip': return rackClipParams;
       default: return gt2Params;
     }
   }, [
@@ -1390,6 +1460,10 @@ export const App: React.FC = () => {
     piezoParams,
     drillGuideParams,
     chamferParams,
+    applianceKnobParams,
+    windowLatchParams,
+    dustPortParams,
+    rackClipParams,
   ]);
 
   // Debounced parameters (150ms delay) to maintain sub-16ms viewport responsiveness
@@ -1518,6 +1592,14 @@ export const App: React.FC = () => {
         return generateDrillGuideBlock(drillGuideParams);
       case 'chamfer_tool_holder':
         return generateChamferToolHolder(chamferParams);
+      case 'appliance_control_knob':
+        return generateApplianceControlKnob(applianceKnobParams);
+      case 'window_tilt_latch':
+        return generateWindowTiltLatch(windowLatchParams);
+      case 'dust_port_adapter':
+        return generateDustPortAdapter(dustPortParams);
+      case 'rack_track_stop_clip':
+        return generateRackTrackStopClip(rackClipParams);
 
       default:
         return generateGT2Pulley(gt2Params);
@@ -1694,6 +1776,18 @@ export const App: React.FC = () => {
       case 'chamfer_tool_holder':
         filename = `chamfer_tool_holder_${chamferParams.handleDiameter}mm_${chamferParams.handleLength}mm.stl`;
         break;
+      case 'appliance_control_knob':
+        filename = `appliance_control_knob_${applianceKnobParams.knobDiameter}mm_${applianceKnobParams.shaftDiameter}mm.stl`;
+        break;
+      case 'window_tilt_latch':
+        filename = `window_tilt_latch_${windowLatchParams.bodyLength}mm.stl`;
+        break;
+      case 'dust_port_adapter':
+        filename = `dust_port_adapter_${dustPortParams.port1OuterDia}mm_to_${dustPortParams.port2OuterDia}mm.stl`;
+        break;
+      case 'rack_track_stop_clip':
+        filename = `rack_track_stop_clip_${rackClipParams.clipLength}mm.stl`;
+        break;
     }
 
     exportSTL(meshResult.geometry, { filename, binary });
@@ -1753,6 +1847,10 @@ export const App: React.FC = () => {
     piezoParams,
     drillGuideParams,
     chamferParams,
+    applianceKnobParams,
+    windowLatchParams,
+    dustPortParams,
+    rackClipParams,
   ]);
 
   // Cart Actions (Task 3)
@@ -1916,6 +2014,10 @@ export const App: React.FC = () => {
           piezoParams={piezoParams}
           drillGuideParams={drillGuideParams}
           chamferParams={chamferParams}
+          applianceKnobParams={applianceKnobParams}
+          windowLatchParams={windowLatchParams}
+          dustPortParams={dustPortParams}
+          rackClipParams={rackClipParams}
           onUpdateGearParams={handleUpdateGearParams}
           onUpdatePillowParams={handleUpdatePillowParams}
           onUpdateBracketParams={handleUpdateBracketParams}
@@ -1969,6 +2071,10 @@ export const App: React.FC = () => {
           onUpdatePiezoParams={handleUpdatePiezoParams}
           onUpdateDrillGuideParams={handleUpdateDrillGuideParams}
           onUpdateChamferParams={handleUpdateChamferParams}
+          onUpdateApplianceKnobParams={handleUpdateApplianceKnobParams}
+          onUpdateWindowLatchParams={handleUpdateWindowLatchParams}
+          onUpdateDustPortParams={handleUpdateDustPortParams}
+          onUpdateRackClipParams={handleUpdateRackClipParams}
           onExportSTL={handleExportSTL}
           onAddToCart={handleAddToCart}
           onOpenCart={() => setIsCartOpen(true)}
